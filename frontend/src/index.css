@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0a0a0a;
+  --color-primary-light: #27272a;
+  --color-primary-dark: #000000;
+  --color-accent: #0f172a;
+  --color-accent-light: #334155;
+  --color-surface: #ffffff;
+  --color-surface-light: #fafafa;
+  --color-surface-lighter: #f4f4f5;
+  --color-bg: #f7f7f5;
+  --color-bg-light: #ffffff;
+  --color-text: #09090b;
+  --color-text-muted: #52525b;
+  --color-success: #0f172a;
+  --color-warning: #b45309;
+  --color-danger: #b91c1c;
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: radial-gradient(
+    circle at top,
+    rgba(255, 255, 255, 0.9),
+    rgba(244, 244, 245, 0.95) 45%,
+    #f7f7f5 100%
+  );
+  color: #09090b;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f4f4f5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #a1a1aa;
+  border-radius: 999px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 2s linear infinite;
+}
+
+.ant-card {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05) !important;
+  backdrop-filter: blur(8px);
+}
+
+.ant-card-hoverable:hover {
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.08) !important;
+  transform: translateY(-2px);
+}
+
+.ant-btn-primary {
+  box-shadow: 0 2px 8px rgba(10, 10, 10, 0.15);
+}
+
+.ant-btn-primary:hover {
+  box-shadow: 0 4px 12px rgba(10, 10, 10, 0.2);
+}
+
+.ant-tag {
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.ant-input:focus,
+.ant-input-focused,
+.ant-input-password:focus-within {
+  box-shadow: 0 0 0 2px rgba(10, 10, 10, 0.08) !important;
+}
+
+.ant-slider-track {
+  background-color: #0a0a0a !important;
+}
+
+.ant-slider-handle::after {
+  box-shadow: 0 0 0 2px #0a0a0a !important;
+}
